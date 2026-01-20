@@ -58,7 +58,9 @@ export const signin = async (req, res) => {
   try {
     if (!email || !password)
       return res.status(400).json({ message: "All fields are required!" });
+    console.log(typeof email);
     const user = await User.findOne({ email });
+    console.log(user);
     if (!user) return res.status(400).json({ message: "Invalid Credentials!" });
 
     const correctPassword = await bcrypt.compare(password, user.password);
